@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Rasa Tetangga — Masakan Rumahan, Hangat Seperti Sapaan Tetangga</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        parchment: '#F2E9DD',
+                        wood: '#3E2723',
+                        woodLight: '#5D4037',
+                        sage: '#4A5D4E',
+                        sageLight: '#E8EDE9',
+                        terracotta: '#C86B49',
+                        terracottaDark: '#A85233',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Animasi Halus -->
+    <style>
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-cream text-wood font-sans antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- 1. Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-wood/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sage text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold text-wood leading-none tracking-tight">Rumah Rasa</span>
+                        <span class="text-xs uppercase tracking-widest text-terracotta font-semibold mt-0.5">Tetangga</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-woodLight hover:text-terracotta transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-woodLight hover:text-terracotta transition-colors">Tentang Kami</a>
+                    <a href="#menu" class="text-sm font-medium text-woodLight hover:text-terracotta transition-colors">Menu Andalan</a>
+                    <a href="#testimoni" class="text-sm font-medium text-woodLight hover:text-terracotta transition-colors">Testimoni</a>
+                    <a href="#lokasi" class="text-sm font-medium text-woodLight hover:text-terracotta transition-colors">Lokasi & Kontak</a>
+                </nav>
+
+                <!-- Tombol Aksi Desktop -->
+                <div class="hidden md:block">
+                    <a href="#lokasi" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracottaDark transition-all shadow-sm hover:shadow-md">
+                        Pesan Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-wood hover:bg-parchment transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-wood/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-base font-medium text-wood hover:bg-parchment">Beranda</a>
+            <a href="#tentang" class="block px-3 py-2.5 rounded-lg text-base font-medium text-wood hover:bg-parchment">Tentang Kami</a>
+            <a href="#menu" class="block px-3 py-2.5 rounded-lg text-base font-medium text-wood hover:bg-parchment">Menu Andalan</a>
+            <a href="#testimoni" class="block px-3 py-2.5 rounded-lg text-base font-medium text-wood hover:bg-parchment">Testimoni</a>
+            <a href="#lokasi" class="block px-3 py-2.5 rounded-lg text-base font-medium text-wood hover:bg-parchment">Lokasi & Kontak</a>
+            <a href="#lokasi" class="block mt-4 text-center px-5 py-3 rounded-full bg-terracotta text-white font-semibold hover:bg-terracottaDark">Pesan Sekarang</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="beranda" class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    <!-- Teks Hero -->
+                    <div class="lg:col-span-6 space-y-8 animate-fade-up">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sageLight text-sage text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-sage"></span>
+                            Dapur Nusantara • Hangat Setiap Hari
+                        </div>
+                        
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-wood leading-tight">
+                            Masakan Rumahan, <span class="italic text-terracotta">Hangat</span> Seperti Sapaan Tetangga
+                        </h1>
+                        
+                        <p class="text-lg text-woodLight leading-relaxed max-w-xl">
+                            Menyajikan hidangan Nusantara otentik dari resep keluarga yang dimasak segar setiap pagi tanpa bahan pengawet. Datanglah, duduk santai, dan rasakan kenyamanan seperti makan di meja makan sendiri.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="#menu" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-terracotta text-white font-semibold hover:bg-terracottaDark transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                                Lihat Menu
+                            </a>
+                            <a href="#lokasi" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-parchment text-wood font-semibold border border-wood/15 hover:bg-wood hover:text-cream transition-all">
+                                Pesan Sekarang
+                            </a>
+                        </div>
+
+                        <!-- Info Singkat -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-wood/10 max-w-lg">
+                            <div>
+                                <p class="font-serif text-2xl font-bold text-wood">100%</p>
+                                <p class="text-xs text-woodLight mt-0.5">Tanpa Pengawet</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl font-bold text-wood">Resep</p>
+                                <p class="text-xs text-woodLight mt-0.5">Turun-Temurun</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-2xl font-bold text-wood">4.9/5</p>
+                                <p class="text-xs text-woodLight mt-0.5">Ulasan Tetangga</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gambar Hero -->
+                    <div class="lg:col-span-6 relative animate-fade-up delay-200">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-parchment border-8 border-white">
+                            <img 
+                                src="https://placehold.co/800x600/4A5D4E/FAF6F0?text=Hidangan+Hangat+Nusantara" 
+                                alt="Meja makan dengan hidangan Nusantara hangat" 
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                        </div>
+                        <!-- Floating Badge -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-wood/5">
+                            <div class="w-12 h-12 rounded-xl bg-parchment flex items-center justify-center text-2xl">
+                                🍲
+                            </div>
+                            <div>
+                                <p class="font-semibold text-wood text-sm">Masak Segar Tiap Pagi</p>
+                                <p class="text-xs text-woodLight">Buka mulai pukul 08.00 WITA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian Tentang Kami -->
+        <section id="tentang" class="py-20 bg-parchment/60 border-y border-wood/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 order-2 lg:order-1">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="rounded-2xl overflow-hidden shadow-md bg-sage h-48 sm:h-64">
+                                <img src="https://placehold.co/400x500/C86B49/FAF6F0?text=Rempah+Asli" alt="Rempah asli Nusantara" class="w-full h-full object-cover">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden shadow-md bg-woodLight h-48 sm:h-64 mt-8">
+                                <img src="https://placehold.co/400x500/3E2723/FAF6F0?text=Dapur+Keluarga" alt="Suasana dapur keluarga" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                        <p class="text-terracotta font-semibold text-sm uppercase tracking-widest">Tentang Kami</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood leading-tight">
+                            Berawal dari Rindu akan Aroma Masakan di Dapur Rumah
+                        </h2>
+                        <p class="text-woodLight leading-relaxed text-base sm:text-lg">
+                            <strong>Rumah Rasa Tetangga</strong> lahir dari kebiasaan sederhana berbagi sepiring lauk hangat dengan tetangga sebelah rumah. Bagi kami, makanan terbaik bukan sekadar tentang rasa yang lezat, melainkan kehangatan dan rasa tenang yang muncul saat menyantapnya.
+                        </p>
+                        <p class="text-woodLight leading-relaxed text-base sm:text-lg">
+                            Setiap hidangan kami racik menggunakan bumbu rempah segar pilihan, tanpa penyedap berlebihan maupun bahan pengawet. Kami ingin siapa pun yang melangkah masuk merasa disambut akrab, seperti sedang bertamu ke rumah kerabat sendiri.
+                        </p>
+
+                        <!-- Nilai Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-cream border border-wood/5">
+                                <span class="text-xl">🌿</span>
+                                <div>
+                                    <h3 class="font-semibold text-wood">Bahan Segar Pilihan</h3>
+                                    <p class="text-sm text-woodLight mt-0.5">Belanja langsung dari pasar lokal setiap subuh.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-cream border border-wood/5">
+                                <span class="text-xl">🏡</span>
+                                <div>
+                                    <h3 class="font-semibold text-wood">Suasana Akrab</h3>
+                                    <p class="text-sm text-woodLight mt-0.5">Ruang makan nyaman untuk keluarga dan teman.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Menu Andalan -->
+        <section id="menu" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                    <p class="text-terracotta font-semibold text-sm uppercase tracking-widest">Menu Andalan</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood">Favorit dari Dapur Tetangga</h2>
+                    <p class="text-woodLight">Pilihan lauk, sayur, camilan hangat, hingga minuman rempah penenang hati yang selalu jadi incaran pelanggan kami.</p>
+                </div>
+
+                <!-- Grid Kartu Menu -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Menu 1 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/5D4037/FAF6F0?text=Nasi+Liwet+Tetangga" alt="Nasi Liwet Tetangga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-wood text-xs font-semibold shadow-sm">Favorit</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Nasi Liwet Tetangga</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 28.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Nasi gurih santan daun salam disajikan dengan suwiran ayam, teri medan renyah, tahu tempe bacem, dan sambal terasi dadak.</p>
+                        </div>
+                    </article>
+
+                    <!-- Menu 2 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/C86B49/FAF6F0?text=Ayam+Goreng+Lengkuas" alt="Ayam Goreng Lengkuas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-sage text-cream text-xs font-semibold shadow-sm">Best Seller</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Ayam Goreng Lengkuas</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 26.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Ayam kampung ungkep bumbu rempah dengan taburan serundeng lengkuas gurih nan wangi, pas disantap dengan nasi hangat.</p>
+                        </div>
+                    </article>
+
+                    <!-- Menu 3 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/4A5D4E/FAF6F0?text=Sayur+Asem+Segar" alt="Sayur Asem Segar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Sayur Asem Segar</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 15.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Kuah asam jawa segar berisi labu siam, jagung manis, kacang panjang, dan melinjo. Penyeimbang sempurna di siang hari.</p>
+                        </div>
+                    </article>
+
+                    <!-- Menu 4 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/8D6E63/FAF6F0?text=Tempe+Mendoan+Hangat" alt="Tempe Mendoan Hangat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-wood text-xs font-semibold shadow-sm">Camilan</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Tempe Mendoan Hangat</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 14.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Irisan tempe tipis berbalut tepung berbumbu kencur dan daun bawang, digoreng setengah matang. Lengkap dengan sambal kecap rawit.</p>
+                        </div>
+                    </article>
+
+                    <!-- Menu 5 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/B87A4B/FAF6F0?text=Es+Teh+Kampul" alt="Es Teh Kampul" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Es Teh Kampul</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 10.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Teh melati seduh wangi khas rumahan dengan irisan jeruk peras segar yang mengapung di atas es batu dingin.</p>
+                        </div>
+                    </article>
+
+                    <!-- Menu 6 -->
+                    <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-wood/5 flex flex-col">
+                        <div class="relative h-56 overflow-hidden bg-parchment">
+                            <img src="https://placehold.co/600x400/3E2723/FAF6F0?text=Wedang+Jahe" alt="Wedang Jahe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-sage text-cream text-xs font-semibold shadow-sm">Hangat</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-wood">Wedang Jahe</h3>
+                                <span class="font-bold text-terracotta whitespace-nowrap">Rp 12.000</span>
+                            </div>
+                            <p class="text-sm text-woodLight leading-relaxed flex-grow">Seduhan jahe bakar geprek, serai, dan gula aren murni. Menghangatkan tubuh dan menenangkan sore yang santai.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Testimoni -->
+        <section id="testimoni" class="py-20 bg-sage text-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                    <p class="text-parchment/80 font-semibold text-sm uppercase tracking-widest">Kata Tetangga</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold">Cerita Hangat dari Meja Makan</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimoni 1 -->
+                    <div class="bg-cream/10 backdrop-blur-sm border border-cream/15 p-8 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-terracotta text-lg mb-4">★★★★★</div>
+                            <p class="text-cream/90 leading-relaxed italic">"Nasi Liwet Tetangga di sini benar-benar mengobati rasa kangen masakan ibu. Sambalnya pas, ayamnya empuk, dan suasananya bikin betah ngobrol lama."</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream/10 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm">RS</div>
+                            <div>
+                                <p class="font-semibold text-sm">Rina Suryani</p>
+                                <p class="text-xs text-cream/70">Warga Sekitar Sempaja</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 2 -->
+                    <div class="bg-cream/10 backdrop-blur-sm border border-cream/15 p-8 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-terracotta text-lg mb-4">★★★★★</div>
+                            <p class="text-cream/90 leading-relaxed italic">"Tempat favorit buat makan siang bareng keluarga. Sayur asemnya segar banget, ditambah tempe mendoan hangat dan es teh kampul. Mantap!"</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream/10 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-parchment text-wood flex items-center justify-center font-bold text-sm">BP</div>
+                            <div>
+                                <p class="font-semibold text-sm">Budi Pratama</p>
+                                <p class="text-xs text-cream/70">Pelanggan Tetap</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 3 -->
+                    <div class="bg-cream/10 backdrop-blur-sm border border-cream/15 p-8 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-terracotta text-lg mb-4">★★★★★</div>
+                            <p class="text-cream/90 leading-relaxed italic">"Pelayanannya ramah sekali, benar-benar terasa seperti mampir ke rumah tetangga. Wedang jahenya juara untuk dinikmati sore hari."</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream/10 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm">DL</div>
+                            <div>
+                                <p class="font-semibold text-sm">Dewi Lestari</p>
+                                <p class="text-xs text-cream/70">Pekerja Kreatif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Lokasi, Jam Buka, & Kontak -->
+        <section id="lokasi" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-parchment rounded-3xl p-8 sm:p-12 lg:p-16 border border-wood/10 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <p class="text-terracotta font-semibold text-sm uppercase tracking-widest">Kunjungi Kami</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood">Pintu Rumah Kami Selalu Terbuka</h2>
+                            <p class="text-woodLight leading-relaxed">
+                                Silakan mampir untuk makan di tempat, bungkus untuk keluarga di rumah, atau hubungi kami melalui WhatsApp untuk pesanan nasi kotak dan arisan.
+                            </p>
+
+                            <div class="space-y-4 pt-2">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-terracotta shadow-sm shrink-0">📍</div>
+                                    <div>
+                                        <h3 class="font-semibold text-wood">Alamat</h3>
+                                        <p class="text-sm text-woodLight">Jl. Ahim, Sempaja, Samarinda (dekat Bengkel HR Motor &amp; Bubur Ayam Dani, akses dari Jl. KH. Wahid Hasyim 2)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-terracotta shadow-sm shrink-0">🕒</div>
+                                    <div>
+                                        <h3 class="font-semibold text-wood">Jam Buka</h3>
+                                        <p class="text-sm text-woodLight">Selasa – Minggu: 08.00 – 21.00 WITA</p>
+                                        <p class="text-xs text-woodLight/80">(Senin libur untuk istirahat dapur)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-terracotta shadow-sm shrink-0">📞</div>
+                                    <div>
+                                        <h3 class="font-semibold text-wood">Kontak & Pesanan</h3>
+                        <!-- Kartu CTA / Peta Interaktif Google Maps -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-white p-6 rounded-3xl shadow-md border border-wood/5 space-y-6">
+                                <div class="rounded-2xl overflow-hidden bg-sageLight h-64 sm:h-72 relative border border-wood/10">
+                                    <iframe
+                                        title="Peta Lokasi Rumah Rasa Tetangga - Jl. Ahim, Sempaja, Samarinda"
+                                        src="https://maps.google.com/maps?q=Bengkel%20HR%20Motor%2C%20Jl.%20Ahim%2C%20Sempaja%2C%20Samarinda&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                        class="w-full h-full border-0"
+                                        loading="lazy"
+                                        allowfullscreen
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Bengkel+HR+Motor,+Jl.+Ahim,+Sempaja,+Samarinda" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-terracotta text-white font-semibold hover:bg-terracottaDark transition-colors text-sm">
+                                        Buka di Google Maps
+                                    </a>
+                                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-sage text-white font-semibold hover:bg-wood transition-colors text-sm">
+                                        Chat via WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-wood text-parchment/80 py-12 border-t border-woodLight/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-serif text-xl font-bold text-cream">Rumah Rasa Tetangga</p>
+                    <p class="text-sm text-parchment/60 mt-1">Masakan Rumahan, Hangat Seperti Sapaan Tetangga.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#beranda" class="hover:text-terracotta transition-colors">Beranda</a>
+                    <a href="#tentang" class="hover:text-terracotta transition-colors">Tentang Kami</a>
+                    <a href="#menu" class="hover:text-terracotta transition-colors">Menu Andalan</a>
+                    <a href="#testimoni" class="hover:text-terracotta transition-colors">Testimoni</a>
+                    <a href="#lokasi" class="hover:text-terracotta transition-colors">Lokasi</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-parchment/10 text-center text-xs text-parchment/50">
+                &copy; 2026 Rumah Rasa Tetangga. Dibuat dengan penuh kehangatan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script untuk Toggle Menu Mobile -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Tutup menu mobile saat tautan diklik
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
